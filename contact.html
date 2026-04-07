@@ -45,11 +45,45 @@
 </section>
 
 <!-- CONTACT FORM -->
-<section class="section">
+
+  <section class="section">
 
   <h2>Request a Quote</h2>
 
-  <form action=\"#\" method=\"post\" style=\"max-width:500px;margin:auto;text-align:left;\">\n\n    <label>Full Name</label><br>\n    <input type=\"text\" name=\"name\" required style=\"width:100%;padding:10px;margin:10px 0;border:none;border-radius:5px;\"><br>\n\n    <label>Phone Number</label><br>\n    <input type=\"tel\" name=\"phone\" required style=\"width:100%;padding:10px;margin:10px 0;border:none;border-radius:5px;\"><br>\n\n    <label>Project Details</label><br>\n    <textarea name=\"message\" rows=\"4\" required style=\"width:100%;padding:10px;margin:10px 0;border:none;border-radius:5px;\"></textarea><br>\n\n    <button class=\"btn\" type=\"submit\">Send Request</button>\n\n  </form>
+  <form onsubmit="sendToWhatsApp(event)" style="max-width:500px;margin:auto;text-align:left;">
+
+    <label>Full Name</label><br>
+    <input type="text" id="name" required style="width:100%;padding:10px;margin:10px 0;border:none;border-radius:5px;"><br>
+
+    <label>Phone Number</label><br>
+    <input type="tel" id="phone" required style="width:100%;padding:10px;margin:10px 0;border:none;border-radius:5px;"><br>
+
+    <label>Project Details</label><br>
+    <textarea id="message" rows="4" required style="width:100%;padding:10px;margin:10px 0;border:none;border-radius:5px;"></textarea><br>
+
+    <button class="btn" type="submit">Send Request</button>
+
+  </form>
+
+</section>
+
+<script>
+function sendToWhatsApp(e){
+  e.preventDefault();
+
+  var name = document.getElementById("name").value;
+  var phone = document.getElementById("phone").value;
+  var message = document.getElementById("message").value;
+
+  var url = "https://wa.me/27628025975?text="
+    + "New Quote Request:%0a"
+    + "Name: " + name + "%0a"
+    + "Phone: " + phone + "%0a"
+    + "Project: " + message;
+
+  window.open(url, '_blank');
+}
+</script>
 
 </section>
 
